@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.cook.message.mapper.CookNoticeCenterMapper">
+
+    <select id="selectNoticeList" resultType="com.ruoyi.cook.message.vo.NoticeItemVo">
+        select n.notice_id as noticeId,
+               n.notice_type as noticeType,
+               n.notice_title as noticeTitle,
+               n.notice_content as noticeContent,
+               n.create_time as createTime,
+               case when r.notice_id is null then false else true end as `read`,
+               g.id as groupId,
+               g.name as groupName,
+               g.icon as groupIcon,
+               g.color as groupColor
+        from sys_notice n
+        left join sys_notice_read r
+            on r.notice_id = n.notice_id
+           and r.user_id = #{userId}
+        left join cook_groups g
+            on g.id = n.target_group_id
+        where n.status = '0'
+          and (n.target_group_id is null
+            or exists (select 1 from cook_conversation_members m
+                        where m.conversation_id = g.conversation_id
+                          and m.user_id = #{userId}
+                          and m.status in ('normal', 'removed')))
+        order by n.create_time desc, n.notice_id desc
+    </select>
+
+</mapper>

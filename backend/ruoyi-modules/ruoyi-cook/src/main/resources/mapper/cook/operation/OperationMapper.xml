@@ -1,0 +1,608 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.cook.operation.mapper.OperationMapper">
+
+    <resultMap id="MediaResult" type="com.ruoyi.cook.operation.domain.MediaAsset">
+        <id property="id" column="id"/>
+        <result property="ownerId" column="owner_id"/>
+        <result property="bizType" column="biz_type"/>
+        <result property="fileType" column="file_type"/>
+        <result property="originalName" column="original_name"/>
+        <result property="url" column="url"/>
+        <result property="hlsUrl" column="hls_url"/>
+        <result property="status" column="status"/>
+        <result property="sizeBytes" column="size_bytes"/>
+        <result property="metadataJson" column="metadata_json"/>
+        <result property="createdAt" column="created_at"/>
+        <result property="updatedAt" column="updated_at"/>
+        <result property="deletedAt" column="deleted_at"/>
+    </resultMap>
+
+    <resultMap id="FeedbackVoResult" type="com.ruoyi.cook.operation.vo.FeedbackVO">
+        <id property="id" column="id"/>
+        <result property="userId" column="user_id"/>
+        <result property="userNickname" column="user_nickname"/>
+        <result property="type" column="type"/>
+        <result property="content" column="content"/>
+        <result property="mediaIds" column="media_ids_json"
+                typeHandler="com.ruoyi.cook.common.handler.JsonLongListTypeHandler"/>
+        <result property="contact" column="contact"/>
+        <result property="status" column="status"/>
+        <result property="replyContent" column="reply_content"/>
+        <result property="repliedAt" column="replied_at"/>
+        <result property="createdAt" column="created_at"/>
+    </resultMap>
+
+    <resultMap id="ReportVoResult" type="com.ruoyi.cook.operation.vo.ReportVo">
+        <id property="id" column="id"/>
+        <result property="reporterId" column="reporter_id"/>
+        <result property="reporterNickname" column="reporter_nickname"/>
+        <result property="targetType" column="target_type"/>
+        <result property="targetId" column="target_id"/>
+        <result property="targetUserId" column="target_user_id"/>
+        <result property="targetName" column="target_name"/>
+        <result property="reasonType" column="reason_type"/>
+        <result property="reason" column="reason"/>
+        <result property="mediaIds" column="media_ids_json"
+                typeHandler="com.ruoyi.cook.common.handler.JsonLongListTypeHandler"/>
+        <result property="status" column="status"/>
+        <result property="handlerId" column="handler_id"/>
+        <result property="handleResult" column="handle_result"/>
+        <result property="handledAt" column="handled_at"/>
+        <result property="createdAt" column="created_at"/>
+    </resultMap>
+
+    <resultMap id="MediaVoResult" type="com.ruoyi.cook.operation.vo.MediaAssetVo">
+        <id property="id" column="id"/>
+        <result property="ownerId" column="owner_id"/>
+        <result property="fileType" column="file_type"/>
+        <result property="originalName" column="original_name"/>
+        <result property="url" column="url"/>
+        <result property="hlsUrl" column="hls_url"/>
+        <result property="status" column="status"/>
+        <result property="sizeBytes" column="size_bytes"/>
+        <result property="metadata" column="metadata_json"
+                typeHandler="com.ruoyi.cook.common.handler.JsonObjectTypeHandler"/>
+        <result property="createdAt" column="created_at"/>
+    </resultMap>
+
+    <resultMap id="ReportResult" type="com.ruoyi.cook.operation.domain.Report">
+        <id property="id" column="id"/>
+        <result property="reporterId" column="reporter_id"/>
+        <result property="targetType" column="target_type"/>
+        <result property="targetId" column="target_id"/>
+        <result property="reasonType" column="reason_type"/>
+        <result property="reason" column="reason"/>
+        <result property="mediaIdsJson" column="media_ids_json"/>
+        <result property="status" column="status"/>
+        <result property="handlerId" column="handler_id"/>
+        <result property="handleResult" column="handle_result"/>
+        <result property="handledAt" column="handled_at"/>
+        <result property="createdAt" column="created_at"/>
+        <result property="updatedAt" column="updated_at"/>
+        <result property="deletedAt" column="deleted_at"/>
+    </resultMap>
+
+    <resultMap id="UploadSessionResult" type="com.ruoyi.cook.operation.domain.MediaUploadSession">
+        <id property="sessionId" column="session_id"/>
+        <result property="ownerId" column="owner_id"/>
+        <result property="objectKey" column="object_key"/>
+        <result property="originalName" column="original_name"/>
+        <result property="contentType" column="content_type"/>
+        <result property="sizeBytes" column="size_bytes"/>
+        <result property="fingerprint" column="fingerprint"/>
+        <result property="status" column="status"/>
+        <result property="mediaId" column="media_id"/>
+        <result property="errorMessage" column="error_message"/>
+        <result property="expiresAt" column="expires_at"/>
+        <result property="createdAt" column="created_at"/>
+        <result property="updatedAt" column="updated_at"/>
+        <result property="deletedAt" column="deleted_at"/>
+    </resultMap>
+
+    <select id="selectMyFeedbacks" parameterType="Long" resultMap="FeedbackVoResult">
+        select f.id,
+               f.user_id,
+               u.nickname as user_nickname,
+               f.type,
+               f.content,
+               f.media_ids_json,
+               f.contact,
+               f.status,
+               f.reply_content,
+               f.replied_at,
+               f.created_at
+        from cook_feedbacks f
+                 inner join cook_users u on u.id = f.user_id and u.deleted_at is null
+        where f.user_id = #{userId}
+          and f.deleted_at is null
+        order by f.created_at desc, f.id desc
+    </select>
+
+    <select id="selectMyFeedbackDetail" resultMap="FeedbackVoResult">
+        select f.id,
+               f.user_id,
+               u.nickname as user_nickname,
+               f.type,
+               f.content,
+               f.media_ids_json,
+               f.contact,
+               f.status,
+               f.reply_content,
+               f.replied_at,
+               f.created_at
+        from cook_feedbacks f
+                 inner join cook_users u on u.id = f.user_id and u.deleted_at is null
+        where f.id = #{id}
+          and f.user_id = #{userId}
+          and f.deleted_at is null limit 1
+    </select>
+
+    <insert id="insertFeedback" parameterType="com.ruoyi.cook.operation.domain.Feedback" useGeneratedKeys="true"
+            keyProperty="id">
+        insert into cook_feedbacks (user_id, type, content, media_ids_json, contact, status)
+        values (#{userId}, #{type}, #{content}, #{mediaIdsJson}, #{contact}, #{status})
+    </insert>
+
+    <select id="selectAdminFeedbacks" resultMap="FeedbackVoResult">
+        select f.id, f.user_id, u.nickname as user_nickname, f.type, f.content, f.media_ids_json, f.contact,
+        f.status, f.reply_content, f.replied_at, f.created_at
+        from cook_feedbacks f
+        inner join cook_users u on u.id = f.user_id and u.deleted_at is null
+        where f.deleted_at is null
+        <if test="status != null and status != ''">
+            and f.status = #{status}
+        </if>
+        <if test="keyword != null and keyword != ''">
+            and (u.nickname like concat('%', #{keyword}, '%') or f.content like concat('%', #{keyword}, '%'))
+        </if>
+        order by f.created_at desc, f.id desc
+    </select>
+
+    <select id="selectAdminFeedbackDetail" parameterType="Long" resultMap="FeedbackVoResult">
+        select f.id,
+               f.user_id,
+               u.nickname as user_nickname,
+               f.type,
+               f.content,
+               f.media_ids_json,
+               f.contact,
+               f.status,
+               f.reply_content,
+               f.replied_at,
+               f.created_at
+        from cook_feedbacks f
+                 inner join cook_users u on u.id = f.user_id and u.deleted_at is null
+        where f.id = #{id}
+          and f.deleted_at is null limit 1
+    </select>
+
+    <select id="selectAdminFeedbackStats" resultType="com.ruoyi.cook.operation.vo.FeedbackStatsVo">
+        select
+            coalesce(sum(case when f.status = 'processing' then 1 else 0 end), 0) as pending,
+            coalesce(sum(case when f.status in ('resolved', 'closed') then 1 else 0 end), 0) as resolved,
+            count(1) as total
+        from cook_feedbacks f
+        where f.deleted_at is null
+        <if test="status != null and status != ''">
+            and f.status = #{status}
+        </if>
+        <if test="keyword != null and keyword != ''">
+            and exists (
+                select 1 from cook_users u
+                where u.id = f.user_id
+                  and u.deleted_at is null
+                  and (u.nickname like concat('%', #{keyword}, '%') or f.content like concat('%', #{keyword}, '%'))
+            )
+        </if>
+    </select>
+
+    <update id="updateFeedback" parameterType="com.ruoyi.cook.operation.domain.Feedback">
+        update cook_feedbacks
+        set status        = #{status},
+            reply_content = #{replyContent},
+            replied_at    = #{repliedAt},
+            updated_at    = current_timestamp
+        where id = #{id}
+          and deleted_at is null
+    </update>
+
+    <select id="selectMyReports" parameterType="Long" resultMap="ReportVoResult">
+        select r.id,
+               r.reporter_id,
+               u.nickname as reporter_nickname,
+               r.target_type,
+               r.target_id,
+               case r.target_type
+                   when 'post' then left(cp.content, 30)
+                   when 'feed' then left(cp.content, 30)
+                   when 'comment' then left(cc.content, 30)
+                   when 'recipe' then crv.title
+                   when 'user' then tu.nickname
+                   else ''
+                   end as target_name,
+               r.reason_type,
+               r.reason,
+               r.media_ids_json,
+               r.status,
+               r.handler_id,
+               r.handle_result,
+               r.handled_at,
+               r.created_at
+        from cook_reports r
+                 inner join cook_users u on u.id = r.reporter_id and u.deleted_at is null
+                 left join cook_posts cp on r.target_type in ('post', 'feed') and cp.id = r.target_id and cp.deleted_at is null
+                 left join cook_comments cc on r.target_type = 'comment' and cc.id = r.target_id and cc.deleted_at is null
+                 left join cook_recipes cr on r.target_type = 'recipe' and cr.id = r.target_id and cr.deleted_at is null
+                 left join cook_recipe_versions crv on cr.current_version_id = crv.id and crv.deleted_at is null
+                 left join cook_users tu on r.target_type = 'user' and tu.id = r.target_id and tu.deleted_at is null
+        where r.reporter_id = #{userId}
+          and r.deleted_at is null
+        order by r.created_at desc, r.id desc
+    </select>
+
+    <select id="selectMyReportDetail" resultMap="ReportVoResult">
+        select r.id,
+               r.reporter_id,
+               u.nickname as reporter_nickname,
+               r.target_type,
+               r.target_id,
+               case r.target_type
+                   when 'post' then left(cp.content, 30)
+                   when 'feed' then left(cp.content, 30)
+                   when 'comment' then left(cc.content, 30)
+                   when 'recipe' then crv.title
+                   when 'user' then tu.nickname
+                   else ''
+                   end as target_name,
+               r.reason_type,
+               r.reason,
+               r.media_ids_json,
+               r.status,
+               r.handler_id,
+               r.handle_result,
+               r.handled_at,
+               r.created_at
+        from cook_reports r
+                 inner join cook_users u on u.id = r.reporter_id and u.deleted_at is null
+                 left join cook_posts cp on r.target_type in ('post', 'feed') and cp.id = r.target_id and cp.deleted_at is null
+                 left join cook_comments cc on r.target_type = 'comment' and cc.id = r.target_id and cc.deleted_at is null
+                 left join cook_recipes cr on r.target_type = 'recipe' and cr.id = r.target_id and cr.deleted_at is null
+                 left join cook_recipe_versions crv on cr.current_version_id = crv.id and crv.deleted_at is null
+                 left join cook_users tu on r.target_type = 'user' and tu.id = r.target_id and tu.deleted_at is null
+        where r.id = #{id}
+          and r.reporter_id = #{userId}
+          and r.deleted_at is null limit 1
+    </select>
+
+    <select id="selectReportsByUserAndTarget" resultMap="ReportResult">
+        select id, reporter_id, target_type, target_id, reason_type, reason,
+               media_ids_json, status, handler_id, handle_result, handled_at,
+               created_at, updated_at, deleted_at
+        from cook_reports
+        where reporter_id = #{reporterId}
+          and target_type = #{targetType}
+          and target_id = #{targetId}
+          and deleted_at is null
+        order by created_at desc
+    </select>
+
+    <insert id="insertReport" parameterType="com.ruoyi.cook.operation.domain.Report" useGeneratedKeys="true"
+            keyProperty="id">
+        insert into cook_reports (reporter_id, target_type, target_id, reason_type, reason, media_ids_json, status,
+                                  handler_id, handle_result, handled_at)
+        values (#{reporterId}, #{targetType}, #{targetId}, #{reasonType}, #{reason}, #{mediaIdsJson}, #{status},
+                #{handlerId}, #{handleResult}, #{handledAt})
+    </insert>
+
+    <select id="selectAdminReports" resultMap="ReportVoResult">
+        select r.id,
+               r.reporter_id,
+               u.nickname as reporter_nickname,
+               r.target_type,
+               r.target_id,
+               case r.target_type
+                   when 'comment' then cc.user_id
+                   when 'recipe' then cr.author_id
+                   when 'feed' then cp.user_id
+                   when 'post' then cp.user_id
+                   when 'user' then r.target_id
+                   else null
+                   end as target_user_id,
+               case r.target_type
+                   when 'post' then left(cp.content, 30)
+                   when 'feed' then left(cp.content, 30)
+                   when 'comment' then left(cc.content, 30)
+                   when 'recipe' then crv.title
+                   when 'user' then tu.nickname
+                   else ''
+                   end as target_name,
+        r.reason_type,
+        r.reason, r.media_ids_json, r.status, r.handler_id, r.handle_result, r.handled_at, r.created_at
+        from cook_reports r
+        inner join cook_users u on u.id = r.reporter_id and u.deleted_at is null
+        left join cook_posts cp on r.target_type in ('post', 'feed') and cp.id = r.target_id and cp.deleted_at is null
+        left join cook_comments cc on r.target_type = 'comment' and cc.id = r.target_id and cc.deleted_at is null
+        left join cook_recipes cr on r.target_type = 'recipe' and cr.id = r.target_id and cr.deleted_at is null
+        left join cook_recipe_versions crv on cr.current_version_id = crv.id and crv.deleted_at is null
+        left join cook_users tu on r.target_type = 'user' and tu.id = r.target_id and tu.deleted_at is null
+        where r.deleted_at is null
+        <if test="status != null and status != ''">
+            and r.status = #{status}
+        </if>
+        <if test="targetType != null and targetType != ''">
+            and r.target_type = #{targetType}
+        </if>
+        order by r.created_at desc, r.id desc
+    </select>
+
+    <select id="selectAdminReportDetail" parameterType="Long" resultMap="ReportVoResult">
+        select r.id,
+               r.reporter_id,
+               u.nickname as reporter_nickname,
+               r.target_type,
+               r.target_id,
+               case r.target_type
+                   when 'comment' then cc.user_id
+                   when 'recipe' then cr.author_id
+                   when 'feed' then cp.user_id
+                   when 'post' then cp.user_id
+                   when 'user' then r.target_id
+                   else null
+                   end as target_user_id,
+               case r.target_type
+                   when 'post' then left(cp.content, 30)
+                   when 'feed' then left(cp.content, 30)
+                   when 'comment' then left(cc.content, 30)
+                   when 'recipe' then crv.title
+                   when 'user' then tu.nickname
+                   else ''
+                   end as target_name,
+               r.reason_type,
+               r.reason,
+               r.media_ids_json,
+               r.status,
+               r.handler_id,
+               r.handle_result,
+               r.handled_at,
+               r.created_at
+        from cook_reports r
+                 inner join cook_users u on u.id = r.reporter_id and u.deleted_at is null
+                 left join cook_posts cp on r.target_type in ('post', 'feed') and cp.id = r.target_id and cp.deleted_at is null
+                 left join cook_comments cc on r.target_type = 'comment' and cc.id = r.target_id and cc.deleted_at is null
+                 left join cook_recipes cr on r.target_type = 'recipe' and cr.id = r.target_id and cr.deleted_at is null
+                 left join cook_recipe_versions crv on cr.current_version_id = crv.id and crv.deleted_at is null
+                 left join cook_users tu on r.target_type = 'user' and tu.id = r.target_id and tu.deleted_at is null
+        where r.id = #{id}
+          and r.deleted_at is null limit 1
+    </select>
+
+    <select id="selectAdminReportStats" resultType="com.ruoyi.cook.operation.vo.ReportStatsVo">
+        select
+            coalesce(sum(case when r.status = 'pending' then 1 else 0 end), 0) as pending,
+            coalesce(sum(case when r.status = 'resolved' then 1 else 0 end), 0) as resolved
+        from cook_reports r
+        where r.deleted_at is null
+        <if test="status != null and status != ''">
+            and r.status = #{status}
+        </if>
+        <if test="targetType != null and targetType != ''">
+            and r.target_type = #{targetType}
+        </if>
+    </select>
+
+    <update id="updateReport" parameterType="com.ruoyi.cook.operation.domain.Report">
+        update cook_reports
+        set status        = #{status},
+            handler_id    = #{handlerId},
+            handle_result = #{handleResult},
+            handled_at    = #{handledAt},
+            updated_at    = current_timestamp
+        where id = #{id}
+          and deleted_at is null
+    </update>
+
+    <select id="selectAdminMediaAssets" resultMap="MediaVoResult">
+        select id, owner_id, file_type, original_name, url, hls_url, status, size_bytes, metadata_json, created_at
+        from cook_media_assets
+        where deleted_at is null
+        and status = 'ready'
+        <if test="fileType != null and fileType != ''">
+            and file_type = #{fileType}
+        </if>
+        <if test="keyword != null and keyword != ''">
+            and original_name like concat('%', #{keyword}, '%')
+        </if>
+        order by created_at desc, id desc
+    </select>
+
+    <select id="selectMediaById" parameterType="Long" resultMap="MediaResult">
+        select id,
+               owner_id,
+               biz_type,
+               file_type,
+               original_name,
+               url,
+               hls_url,
+               status,
+               size_bytes,
+               metadata_json,
+               created_at,
+               updated_at,
+               deleted_at
+        from cook_media_assets
+        where id = #{id}
+          and deleted_at is null limit 1
+    </select>
+
+    <select id="selectMediaByIds" resultMap="MediaResult">
+        select id, owner_id, biz_type, file_type, original_name, url, hls_url, status, size_bytes, metadata_json,
+        created_at, updated_at, deleted_at
+        from cook_media_assets
+        where deleted_at is null
+        and id in
+        <foreach collection="ids" item="id" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </select>
+
+    <select id="selectMediaVoById" parameterType="Long" resultMap="MediaVoResult">
+        select id,
+               owner_id,
+               file_type,
+               original_name,
+               url,
+               hls_url,
+               status,
+               size_bytes,
+               metadata_json,
+               created_at
+        from cook_media_assets
+        where id = #{id}
+          and deleted_at is null limit 1
+    </select>
+
+    <insert id="insertMedia" parameterType="com.ruoyi.cook.operation.domain.MediaAsset" useGeneratedKeys="true"
+            keyProperty="id">
+        insert into cook_media_assets (owner_id, biz_type, file_type, original_name, url, hls_url, status, size_bytes,
+                                       metadata_json)
+        values (#{ownerId}, #{bizType}, #{fileType}, #{originalName}, #{url}, #{hlsUrl}, #{status}, #{sizeBytes},
+                #{metadataJson})
+    </insert>
+
+    <update id="updateMediaUrl">
+        update cook_media_assets
+        set url        = #{url},
+            updated_at = current_timestamp
+        where id = #{id}
+          and deleted_at is null
+    </update>
+
+    <update id="updateMediaAfterOssUpload">
+        update cook_media_assets
+        set url           = #{url},
+            status        = #{status},
+            size_bytes    = #{sizeBytes},
+            metadata_json = #{metadataJson},
+            updated_at    = current_timestamp
+        where id = #{id}
+          and deleted_at is null
+    </update>
+
+    <update id="updateMediaTranscodeStart">
+        update cook_media_assets
+        set status        = #{status},
+            metadata_json = #{metadataJson},
+            updated_at    = current_timestamp
+        where id = #{id}
+          and deleted_at is null
+    </update>
+
+    <update id="updateMediaTranscodeSuccess">
+        update cook_media_assets
+        set status        = #{status},
+            hls_url       = #{hlsUrl},
+            metadata_json = #{metadataJson},
+            updated_at    = current_timestamp
+        where id = #{id}
+          and deleted_at is null
+    </update>
+
+    <update id="updateMediaTranscodeFailure">
+        update cook_media_assets
+        set status        = #{status},
+            metadata_json = #{metadataJson},
+            updated_at    = current_timestamp
+        where id = #{id}
+          and deleted_at is null
+    </update>
+
+    <select id="selectReusableUploadSession" resultMap="UploadSessionResult">
+        select session_id,
+               owner_id,
+               object_key,
+               original_name,
+               content_type,
+               size_bytes,
+               fingerprint,
+               status,
+               media_id,
+               error_message,
+               expires_at,
+               created_at,
+               updated_at,
+               deleted_at
+        from cook_media_upload_sessions
+        where owner_id = #{ownerId}
+          and fingerprint = #{fingerprint}
+          and size_bytes = #{sizeBytes}
+          and status in ('pending', 'uploading', 'uploaded', 'transcoding')
+          and expires_at &gt; current_timestamp
+          and deleted_at is null
+        order by updated_at desc, created_at desc limit 1
+    </select>
+
+    <select id="selectUploadSessionById" resultMap="UploadSessionResult">
+        select session_id,
+               owner_id,
+               object_key,
+               original_name,
+               content_type,
+               size_bytes,
+               fingerprint,
+               status,
+               media_id,
+               error_message,
+               expires_at,
+               created_at,
+               updated_at,
+               deleted_at
+        from cook_media_upload_sessions
+        where session_id = #{sessionId}
+          and owner_id = #{ownerId}
+          and deleted_at is null limit 1
+    </select>
+
+    <insert id="insertUploadSession" parameterType="com.ruoyi.cook.operation.domain.MediaUploadSession">
+        insert into cook_media_upload_sessions (session_id, owner_id, object_key, original_name, content_type,
+                                                size_bytes, fingerprint, status,
+                                                media_id, error_message, expires_at)
+        values (#{sessionId}, #{ownerId}, #{objectKey}, #{originalName}, #{contentType}, #{sizeBytes}, #{fingerprint},
+                #{status},
+                #{mediaId}, #{errorMessage}, #{expiresAt})
+    </insert>
+
+    <update id="updateUploadSessionStatus">
+        update cook_media_upload_sessions
+        set status        = #{status},
+            error_message = #{errorMessage},
+            updated_at    = current_timestamp
+        where session_id = #{sessionId}
+          and owner_id = #{ownerId}
+          and deleted_at is null
+    </update>
+
+    <update id="completeUploadSession">
+        update cook_media_upload_sessions
+        set status        = #{status},
+            media_id      = #{mediaId},
+            error_message = #{errorMessage},
+            updated_at    = current_timestamp
+        where session_id = #{sessionId}
+          and owner_id = #{ownerId}
+          and deleted_at is null
+    </update>
+
+    <update id="cancelUploadSession">
+        update cook_media_upload_sessions
+        set status     = 'canceled',
+            deleted_at = current_timestamp,
+            updated_at = current_timestamp
+        where session_id = #{sessionId}
+          and owner_id = #{ownerId}
+          and deleted_at is null
+    </update>
+
+</mapper>

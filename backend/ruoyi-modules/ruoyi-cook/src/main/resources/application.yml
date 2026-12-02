@@ -1,0 +1,83 @@
+# spring 配置
+spring:
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      password:
+  elasticsearch:
+    uris: http://localhost:19200
+  health:
+    elasticsearch:
+      enabled: false
+  # 跳过 ES：本地未启动 Elasticsearch 时，禁用 Spring AI 向量库自动配置，避免启动中断
+  # 业务代码 AiKnowledgeServiceImpl 已用 ObjectProvider<VectorStore> 容错（取不到走降级）
+  autoconfigure:
+    exclude:
+      - org.springframework.ai.vectorstore.elasticsearch.autoconfigure.ElasticsearchVectorStoreAutoConfiguration
+  datasource:
+    druid:
+      stat-view-servlet:
+        enabled: true
+        loginUsername: ruoyi
+        loginPassword: ${DRUID_PASSWORD}
+    dynamic:
+      druid:
+        initial-size: 5
+        min-idle: 5
+        maxActive: 20
+        maxWait: 60000
+        connectTimeout: 30000
+        socketTimeout: 60000
+        timeBetweenEvictionRunsMillis: 30000
+        time-between-eviction-runs-millis: 30000
+        minEvictableIdleTimeMillis: 30000
+        min-evictable-idle-time-millis: 30000
+        validationQuery: SELECT 1
+        validation-query: SELECT 1
+        validation-query-timeout: 3
+        testWhileIdle: true
+        test-while-idle: true
+        testOnBorrow: true
+        test-on-borrow: true
+        testOnReturn: false
+        test-on-return: false
+        keepAlive: true
+        keep-alive: true
+        poolPreparedStatements: true
+        maxPoolPreparedStatementPerConnectionSize: 20
+        filters: stat,slf4j
+        connectionProperties: druid.stat.mergeSql\=true;druid.stat.slowSqlMillis\=5000
+      datasource:
+        # 主库数据源
+        master:
+          driver-class-name: com.mysql.cj.jdbc.Driver
+          url: jdbc:mysql://127.0.0.1:3306/ms_stu_pro371_cloud?useUnicode=true&characterEncoding=utf8&zeroDateTimeBehavior=convertToNull&useSSL=false&serverTimezone=GMT%2B8
+          username: student
+          password: ${MYSQL_PASSWORD}
+
+  jackson:
+    time-zone: Asia/Shanghai
+
+# mybatis配置
+mybatis:
+  # 搜索指定包别名
+  typeAliasesPackage: com.ruoyi.cook
+  # 配置mapper的扫描，找到所有的mapper.xml映射文件
+  mapperLocations: classpath:mapper/**/*.xml
+
+# springdoc配置
+springdoc:
+  gatewayUrl: http://localhost:${server.port}
+  api-docs:
+    # 是否开启接口文档
+    enabled: true
+  info:
+    # 标题
+    title: '码上智厨业务模块接口文档'
+    # 描述
+    description: '码上智厨业务模块接口描述'
+    # 作者信息
+    contact:
+      name: RuoYi
+      url: https://ruoyi.vip

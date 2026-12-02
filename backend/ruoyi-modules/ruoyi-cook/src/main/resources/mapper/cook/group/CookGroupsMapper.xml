@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.cook.group.mapper.CookGroupsMapper">
+
+    <resultMap type="com.ruoyi.cook.group.domain.CookGroups" id="CookGroupsResult">
+        <id     property="id" column="id" />
+        <result property="ownerId" column="owner_id" />
+        <result property="conversationId" column="conversation_id" />
+        <result property="name" column="name" />
+        <result property="icon" column="icon" />
+        <result property="color" column="color" />
+        <result property="intro" column="intro" />
+        <result property="status" column="status" />
+        <result property="warnStatus" column="warn_status" />
+        <result property="createdAt" column="created_at" />
+        <result property="updatedAt" column="updated_at" />
+        <result property="deletedAt" column="deleted_at" />
+    </resultMap>
+
+    <sql id="selectCookGroupsVo">
+        select id, owner_id, conversation_id, name, icon, color, intro, status, warn_status, created_at, updated_at, deleted_at from cook_groups
+    </sql>
+
+    <select id="selectGroupDetailById" resultType="com.ruoyi.cook.message.vo.GroupDetailVo">
+        select g.id as groupId,
+               cast(g.id as char) as groupNo,
+               g.conversation_id as conversationId,
+               g.name,
+               g.icon as icon,
+               g.color as color,
+               g.owner_id as ownerId,
+               ou.nickname as ownerNickname,
+               g.status,
+               (select gn.content
+                  from cook_group_notices gn
+                 where gn.group_id = g.id
+                   and gn.deleted_at is null
+                 order by gn.created_at desc, gn.id desc
+                 limit 1) as notice,
+               g.created_at as createdAt,
+               (select count(1) from cook_conversation_members cm
+                 where cm.conversation_id = g.conversation_id and cm.status = 'normal') as memberCount,
+               (select count(1) from cook_messages m
+                 where m.conversation_id = g.conversation_id and m.deleted_at is null) as messageCount
+        from cook_groups g
+        left join cook_users ou on ou.id = g.owner_id and ou.deleted_at is null
+        where g.id = #{groupId}
+          and g.deleted_at is null
+        limit 1
+    </select>
+
+</mapper>

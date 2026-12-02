@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.cook.audit.mapper.CookUserPenaltiesMapper">
+
+    <resultMap type="com.ruoyi.cook.audit.domain.CookUserPenalties" id="CookUserPenaltiesResult">
+        <id     property="id" column="id" />
+        <result property="userId" column="user_id" />
+        <result property="penaltyType" column="penalty_type" />
+        <result property="reason" column="reason" />
+        <result property="startAt" column="start_at" />
+        <result property="endAt" column="end_at" />
+        <result property="operatorId" column="operator_id" />
+        <result property="createdAt" column="created_at" />
+        <result property="updatedAt" column="updated_at" />
+    </resultMap>
+
+    <sql id="selectCookUserPenaltiesVo">
+        select id, user_id, penalty_type, reason, start_at, end_at, operator_id, created_at, updated_at from cook_user_penalties
+    </sql>
+
+    <select id="selectCookUserPenaltiesList" parameterType="com.ruoyi.cook.audit.domain.CookUserPenalties" resultMap="CookUserPenaltiesResult">
+        <include refid="selectCookUserPenaltiesVo"/>
+        <where>
+            <if test="id != null"> and id = #{id}</if>
+            <if test="userId != null"> and user_id = #{userId}</if>
+            <if test="penaltyType != null and penaltyType != ''"> and penalty_type = #{penaltyType}</if>
+            <if test="reason != null and reason != ''"> and reason = #{reason}</if>
+            <if test="startAt != null"> and start_at = #{startAt}</if>
+            <if test="endAt != null"> and end_at = #{endAt}</if>
+            <if test="operatorId != null"> and operator_id = #{operatorId}</if>
+            <if test="createdAt != null"> and created_at = #{createdAt}</if>
+            <if test="updatedAt != null"> and updated_at = #{updatedAt}</if>
+        </where>
+    </select>
+
+    <select id="selectCookUserPenaltiesById" parameterType="Long" resultMap="CookUserPenaltiesResult">
+        <include refid="selectCookUserPenaltiesVo"/>
+        where id = #{id}
+    </select>
+
+    <select id="selectLatestEffectivePenalty" resultMap="CookUserPenaltiesResult">
+        <include refid="selectCookUserPenaltiesVo"/>
+        where user_id = #{userId}
+          and penalty_type = #{penaltyType}
+          and (end_at is null or end_at &gt; now())
+        order by case when end_at is null then 1 else 0 end desc, end_at desc, id desc
+        limit 1
+    </select>
+
+    <insert id="insertCookUserPenalties" parameterType="com.ruoyi.cook.audit.domain.CookUserPenalties" useGeneratedKeys="true" keyProperty="id">
+        insert into cook_user_penalties
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="userId != null">user_id,</if>
+            <if test="penaltyType != null">penalty_type,</if>
+            <if test="reason != null">reason,</if>
+            <if test="startAt != null">start_at,</if>
+            <if test="endAt != null">end_at,</if>
+            <if test="operatorId != null">operator_id,</if>
+            <if test="createdAt != null">created_at,</if>
+            <if test="updatedAt != null">updated_at,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="userId != null">#{userId},</if>
+            <if test="penaltyType != null">#{penaltyType},</if>
+            <if test="reason != null">#{reason},</if>
+            <if test="startAt != null">#{startAt},</if>
+            <if test="endAt != null">#{endAt},</if>
+            <if test="operatorId != null">#{operatorId},</if>
+            <if test="createdAt != null">#{createdAt},</if>
+            <if test="updatedAt != null">#{updatedAt},</if>
+        </trim>
+    </insert>
+
+    <update id="updateCookUserPenalties" parameterType="com.ruoyi.cook.audit.domain.CookUserPenalties">
+        update cook_user_penalties
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="userId != null">user_id = #{userId},</if>
+            <if test="penaltyType != null">penalty_type = #{penaltyType},</if>
+            <if test="reason != null">reason = #{reason},</if>
+            <if test="startAt != null">start_at = #{startAt},</if>
+            <if test="endAt != null">end_at = #{endAt},</if>
+            <if test="operatorId != null">operator_id = #{operatorId},</if>
+            <if test="createdAt != null">created_at = #{createdAt},</if>
+            <if test="updatedAt != null">updated_at = #{updatedAt},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteCookUserPenaltiesById" parameterType="Long">
+        delete from cook_user_penalties where id = #{id}
+    </delete>
+
+    <delete id="deleteCookUserPenaltiesByIds" parameterType="Long">
+        delete from cook_user_penalties where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+
+</mapper>

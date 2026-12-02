@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.cook.message.mapper.CookMessagesMapper">
+
+    <sql id="chatMessageColumns">
+        select m.id,
+               m.conversation_id as conversationId,
+               m.sender_id as senderId,
+               u.nickname as senderNickname,
+               u.avatar_url as senderAvatarUrl,
+               m.message_type as messageType,
+               json_unquote(json_extract(m.content_json, '$.text')) as text,
+               json_unquote(json_extract(m.content_json, '$.share.postId')) as postId,
+               json_unquote(json_extract(m.content_json, '$.share.recipeId')) as recipeId,
+               json_unquote(json_extract(m.content_json, '$.mediaUrl')) as mediaUrl,
+               m.status,
+               m.created_at as createdAt,
+               case when m.sender_id = #{currentUserId} then true else false end as isSelf
+        from cook_messages m
+        left join cook_users u
+            on u.id = m.sender_id
+           and u.deleted_at is null
+        where m.deleted_at is null
+    </sql>
+
+    <select id="selectConversationMessages" resultType="com.ruoyi.cook.message.vo.ChatMessageVo">
+        <include refid="chatMessageColumns"/>
+        and m.conversation_id = #{conversationId}
+        order by m.id desc
+    </select>
+
+    <select id="selectMessageVoById" resultType="com.ruoyi.cook.message.vo.ChatMessageVo">
+        <include refid="chatMessageColumns"/>
+        and m.id = #{id}
+        limit 1
+    </select>
+
+    <select id="selectGroupMessages" resultType="com.ruoyi.cook.message.vo.GroupChatMessageVo">
+        select m.id,
+               g.id as groupId,
+               g.name as groupName,
+               m.sender_id as senderId,
+               u.nickname as senderNickname,
+               u.avatar_url as senderAvatarUrl,
+               m.message_type as messageType,
+               json_unquote(json_extract(m.content_json, '$.text')) as text,
+               json_unquote(json_extract(m.content_json, '$.share.postId')) as postId,
+               json_unquote(json_extract(m.content_json, '$.share.recipeId')) as recipeId,
+               json_unquote(json_extract(m.content_json, '$.mediaUrl')) as mediaUrl,
+               m.created_at as createdAt,
+               case when m.sender_id = #{currentUserId} then true else false end as isSelf
+        from cook_messages m
+        inner join cook_groups g
+            on g.id = #{groupId}
+           and g.conversation_id = m.conversation_id
+           and g.deleted_at is null
+           and g.status = 'active'
+        left join cook_users u
+            on u.id = m.sender_id
+           and u.deleted_at is null
+        where m.deleted_at is null
+          and m.conversation_id = #{conversationId}
+        order by m.id desc
+    </select>
+
+</mapper>

@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.cook.checkin.mapper.CookCheckinsMapper">
+
+    <resultMap type="com.ruoyi.cook.checkin.domain.CookCheckins" id="CookCheckinsResult">
+        <id     property="id" column="id" />
+        <result property="userId" column="user_id" />
+        <result property="recipeId" column="recipe_id" />
+        <result property="generatedPostId" column="generated_post_id" />
+        <result property="checkinDate" column="checkin_date" />
+        <result property="content" column="content" />
+        <result property="mediaIdsJson" column="media_ids_json" />
+        <result property="sourceJson" column="source_json" />
+        <result property="createdAt" column="created_at" />
+        <result property="updatedAt" column="updated_at" />
+        <result property="deletedAt" column="deleted_at" />
+    </resultMap>
+
+    <sql id="selectCookCheckinsVo">
+        select id, user_id, recipe_id, generated_post_id, checkin_date, content, media_ids_json, source_json, created_at, updated_at, deleted_at from cook_checkins
+    </sql>
+
+    <select id="selectCookCheckinsList" parameterType="com.ruoyi.cook.checkin.domain.CookCheckins" resultMap="CookCheckinsResult">
+        <include refid="selectCookCheckinsVo"/>
+        <where>
+            <if test="id != null"> and id = #{id}</if>
+            <if test="userId != null"> and user_id = #{userId}</if>
+            <if test="recipeId != null"> and recipe_id = #{recipeId}</if>
+            <if test="generatedPostId != null"> and generated_post_id = #{generatedPostId}</if>
+            <if test="checkinDate != null"> and checkin_date = #{checkinDate}</if>
+            <if test="content != null and content != ''"> and content = #{content}</if>
+            <if test="mediaIdsJson != null and mediaIdsJson != ''"> and media_ids_json = #{mediaIdsJson}</if>
+            <if test="sourceJson != null and sourceJson != ''"> and source_json = #{sourceJson}</if>
+            <if test="createdAt != null"> and created_at = #{createdAt}</if>
+            <if test="updatedAt != null"> and updated_at = #{updatedAt}</if>
+            <if test="deletedAt != null"> and deleted_at = #{deletedAt}</if>
+        </where>
+    </select>
+
+    <select id="selectCookCheckinsById" parameterType="Long" resultMap="CookCheckinsResult">
+        <include refid="selectCookCheckinsVo"/>
+        where id = #{id}
+    </select>
+
+    <insert id="insertCookCheckins" parameterType="com.ruoyi.cook.checkin.domain.CookCheckins" useGeneratedKeys="true" keyProperty="id">
+        insert into cook_checkins
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="userId != null">user_id,</if>
+            <if test="recipeId != null">recipe_id,</if>
+            <if test="generatedPostId != null">generated_post_id,</if>
+            <if test="checkinDate != null">checkin_date,</if>
+            <if test="content != null">content,</if>
+            <if test="mediaIdsJson != null">media_ids_json,</if>
+            <if test="sourceJson != null">source_json,</if>
+            <if test="createdAt != null">created_at,</if>
+            <if test="updatedAt != null">updated_at,</if>
+            <if test="deletedAt != null">deleted_at,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="userId != null">#{userId},</if>
+            <if test="recipeId != null">#{recipeId},</if>
+            <if test="generatedPostId != null">#{generatedPostId},</if>
+            <if test="checkinDate != null">#{checkinDate},</if>
+            <if test="content != null">#{content},</if>
+            <if test="mediaIdsJson != null">#{mediaIdsJson},</if>
+            <if test="sourceJson != null">#{sourceJson},</if>
+            <if test="createdAt != null">#{createdAt},</if>
+            <if test="updatedAt != null">#{updatedAt},</if>
+            <if test="deletedAt != null">#{deletedAt},</if>
+        </trim>
+    </insert>
+
+    <update id="updateCookCheckins" parameterType="com.ruoyi.cook.checkin.domain.CookCheckins">
+        update cook_checkins
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="userId != null">user_id = #{userId},</if>
+            <if test="recipeId != null">recipe_id = #{recipeId},</if>
+            <if test="generatedPostId != null">generated_post_id = #{generatedPostId},</if>
+            <if test="checkinDate != null">checkin_date = #{checkinDate},</if>
+            <if test="content != null">content = #{content},</if>
+            <if test="mediaIdsJson != null">media_ids_json = #{mediaIdsJson},</if>
+            <if test="sourceJson != null">source_json = #{sourceJson},</if>
+            <if test="createdAt != null">created_at = #{createdAt},</if>
+            <if test="updatedAt != null">updated_at = #{updatedAt},</if>
+            <if test="deletedAt != null">deleted_at = #{deletedAt},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteCookCheckinsById" parameterType="Long">
+        delete from cook_checkins where id = #{id}
+    </delete>
+
+    <delete id="deleteCookCheckinsByIds" parameterType="Long">
+        delete from cook_checkins where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+
+</mapper>

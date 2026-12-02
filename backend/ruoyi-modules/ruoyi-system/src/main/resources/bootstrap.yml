@@ -1,0 +1,38 @@
+# Tomcat
+server:
+  port: 9201
+
+# Spring
+spring:
+  application:
+    # 应用名称
+    name: ruoyi-system
+  profiles:
+    # 环境配置
+    active: dev
+  cloud:
+    nacos:
+      discovery:
+        ip: 127.0.0.1
+        # 服务注册地址
+        server-addr: ${NACOS_ADDR:127.0.0.1:8848}
+        namespace: ${NACOS_NAMESPACE:e17db4cd-3071-4636-b364-1d81cb869f7f}
+        username: ${NACOS_USERNAME:371}
+        password: ${NACOS_PASSWORD}
+      config:
+        # 配置中心地址
+        server-addr: ${NACOS_ADDR:127.0.0.1:8848}
+        namespace: ${NACOS_NAMESPACE:e17db4cd-3071-4636-b364-1d81cb869f7f}
+        username: ${NACOS_USERNAME:371}
+        password: ${NACOS_PASSWORD}
+  config:
+    # 配置文件格式
+    file-extension: yml
+    import:
+      - optional:nacos:application-${spring.profiles.active}.${spring.config.file-extension}
+      - optional:nacos:${spring.application.name}-${spring.profiles.active}.${spring.config.file-extension}
+
+# MyBatis-Plus 配置（本地兜底，Nacos 配置可能因编码问题解析失败）
+mybatis-plus:
+  type-aliases-package: com.ruoyi.system.domain,com.ruoyi.system.api.domain
+  mapper-locations: classpath:mapper/**/*.xml

@@ -1,0 +1,16 @@
+cook:
+  media:
+    endpoint: https://oss-cn-beijing.aliyuncs.com
+    region: cn-beijing
+    bucket: mashing-cook-video
+    public-base-url: https://mashing-cook-video.oss-cn-beijing.aliyuncs.com
+    access-key-id: ${ALIYUN_OSS_ACCESS_KEY_ID}
+    access-key-secret: ${ALIYUN_OSS_ACCESS_KEY_SECRET}
+    sts-role-arn: acs:ram::1857906244962278:role/role-cook
+    upload-prefix: uploads/videos/original
+    hls-prefix: uploads/videos/hls
+    part-size: 5242880
+    sts-duration-seconds: 3600
+    ffmpeg-path: ffmpeg
+    hls-segment-seconds: 6
+    transcode-threads: 2

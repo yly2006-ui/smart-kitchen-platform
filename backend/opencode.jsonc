@@ -1,0 +1,19 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "java-lsp": {
+      "type": "local",
+      "command": [
+        "java",
+        "-jar",
+        "C:\\Users\\Lenovo\\Apps\\LSP4J-MCP\\target\\lsp4j-mcp-1.0.0-SNAPSHOT.jar",
+        "D:\\ms_stu_pro371_server_cloud",
+        "cmd.exe /c C:\\Users\\Lenovo\\Apps\\jdtls\\bin\\jdtls.bat"
+      ],
+      "environment": {
+        "LOG_FILE": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\lsp4j-mcp-opencode.log"
+      },
+      "enabled": true
+    }
+  }
+}

@@ -1,0 +1,41 @@
+spring:
+  cloud:
+    gateway:
+      server:
+        webflux:
+          discovery:
+            locator:
+              enabled: true
+          routes:
+            - id: ruoyi-auth
+              uri: lb://ruoyi-auth
+              predicates:
+                - Path=/auth/**
+              filters:
+                - name: CacheRequestBody
+                  args:
+                    bodyClass: java.lang.String
+                - ValidateCodeFilter
+                - StripPrefix=1
+            - id: ruoyi-system
+              uri: lb://ruoyi-system
+              predicates:
+                - Path=/system/**
+              filters:
+                - StripPrefix=1
+            - id: ruoyi-cook
+              uri: lb://ruoyi-cook
+              predicates:
+                - Path=/api/v1/**
+              filters:
+                - StripPrefix=0
+            - id: ruoyi-cook-admin
+              uri: lb://ruoyi-cook
+              predicates:
+                - Path=/api/admin/v1/**
+              filters:
+                - StripPrefix=0
+            - id: ruoyi-cook-ws
+              uri: lb://ruoyi-cook
+              predicates:
+                - Path=/ws/**

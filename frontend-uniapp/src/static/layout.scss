@@ -1,0 +1,110 @@
+// Flex布局
+.flex{
+	display: flex;
+	flex-direction: row;
+}
+.flex-column{
+	display: flex;
+	flex-direction: column;
+}
+.flex-ai_center{
+	display: flex;
+	align-items: center;
+}
+
+.flex-jc_center{
+	display: flex;
+	justify-content: center;
+}
+
+.flex-jc_between{
+	display: flex;
+	justify-content: space-between;
+}
+
+.flex-jc_arround{
+	display: flex;
+	justify-content: space-around;
+}
+.flex-jc_end{
+	display: flex;
+	justify-content: end;
+}
+
+.flex-middle{
+	display: flex;
+	justify-content: center;
+	align-items: center;
+}
+ 
+// 常用
+.w100{
+	width: 100%;
+}
+
+.h100{
+	height: 100%;
+}
+
+//定位
+.relative{
+	position: relative;
+}
+.absolute{
+	position: absolute;
+}
+
+
+//公共样式
+.content{
+	width: 100%;
+	background-color: #f5f5f5;
+}
+
+.search-input {
+    display: flex;
+    align-items: center;
+    background: #f5f5f5;
+    border-radius: 20px;
+    padding: 8px 16px;
+    gap: 8px;
+	.icon {
+	    font-size: 16px;
+	    color: #999;
+	}
+	text {
+	    color: #999;
+	    font-size: 14px;
+	}
+}
+
+
+
+//固定样式
+body{
+	background-color: #f5f5f5;
+}
+// .van-cell{
+// 	padding: 6px 0;
+// }
+// .van-field{
+// 	flex-direction: column;
+// 	::v-deep.van-cell__title{
+// 		color: #666;
+// 	}
+// }
+// ::v-deep.van-field__control{
+// 	padding: 10px 14px;
+// 	width: 100%;
+// 	box-sizing: border-box;
+// 	border: 1px solid #eee;
+// 	border-radius: 8px;
+// 	font-size: 14px;
+// 	outline: none;
+// 	background: #fafafa;
+// 	transition: border-color 0.3s;
+// }
+// ::v-deep.van-field__control:focus {
+//   border-color: #ff703b !important;
+//   outline: none !important;
+// }

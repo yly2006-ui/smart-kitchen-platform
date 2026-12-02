@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.cook.audit.mapper.CookDailyStatisticsMapper">
+
+    <resultMap type="com.ruoyi.cook.audit.domain.CookDailyStatistics" id="CookDailyStatisticsResult">
+        <id     property="id" column="id" />
+        <result property="statDate" column="stat_date" />
+        <result property="metricJson" column="metric_json" />
+        <result property="createdAt" column="created_at" />
+        <result property="updatedAt" column="updated_at" />
+    </resultMap>
+
+    <sql id="selectCookDailyStatisticsVo">
+        select id, stat_date, metric_json, created_at, updated_at from cook_daily_statistics
+    </sql>
+
+    <select id="selectCookDailyStatisticsList" parameterType="com.ruoyi.cook.audit.domain.CookDailyStatistics" resultMap="CookDailyStatisticsResult">
+        <include refid="selectCookDailyStatisticsVo"/>
+        <where>
+            <if test="id != null"> and id = #{id}</if>
+            <if test="statDate != null"> and stat_date = #{statDate}</if>
+            <if test="metricJson != null and metricJson != ''"> and metric_json = #{metricJson}</if>
+            <if test="createdAt != null"> and created_at = #{createdAt}</if>
+            <if test="updatedAt != null"> and updated_at = #{updatedAt}</if>
+        </where>
+    </select>
+
+    <select id="selectCookDailyStatisticsById" parameterType="Long" resultMap="CookDailyStatisticsResult">
+        <include refid="selectCookDailyStatisticsVo"/>
+        where id = #{id}
+    </select>
+
+    <insert id="insertCookDailyStatistics" parameterType="com.ruoyi.cook.audit.domain.CookDailyStatistics" useGeneratedKeys="true" keyProperty="id">
+        insert into cook_daily_statistics
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="statDate != null">stat_date,</if>
+            <if test="metricJson != null">metric_json,</if>
+            <if test="createdAt != null">created_at,</if>
+            <if test="updatedAt != null">updated_at,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="statDate != null">#{statDate},</if>
+            <if test="metricJson != null">#{metricJson},</if>
+            <if test="createdAt != null">#{createdAt},</if>
+            <if test="updatedAt != null">#{updatedAt},</if>
+        </trim>
+    </insert>
+
+    <update id="updateCookDailyStatistics" parameterType="com.ruoyi.cook.audit.domain.CookDailyStatistics">
+        update cook_daily_statistics
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="statDate != null">stat_date = #{statDate},</if>
+            <if test="metricJson != null">metric_json = #{metricJson},</if>
+            <if test="createdAt != null">created_at = #{createdAt},</if>
+            <if test="updatedAt != null">updated_at = #{updatedAt},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteCookDailyStatisticsById" parameterType="Long">
+        delete from cook_daily_statistics where id = #{id}
+    </delete>
+
+    <delete id="deleteCookDailyStatisticsByIds" parameterType="Long">
+        delete from cook_daily_statistics where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+
+</mapper>

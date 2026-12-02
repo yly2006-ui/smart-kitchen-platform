@@ -1,0 +1,39 @@
+# Java / Maven
+target/
+*.class
+*.jar
+*.war
+!.mvn/wrapper/maven-wrapper.jar
+
+# Node
+node_modules/
+dist/
+unpackage/
+*.local
+
+# IDE
+.idea/
+.vscode/
+*.iml
+*.ipr
+*.iws
+
+# 日志与临时文件
+*.log
+logs/
+tmp/
+temp/
+
+# 环境变量（仅提交 .env.example）
+.env
+.env.local
+.env.*.local
+
+# 上传与构建产物
+uploads/
+uploadPath/
+*.zip
+
+# OS
+.DS_Store
+Thumbs.db

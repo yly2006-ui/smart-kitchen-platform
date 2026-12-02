@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.cook.audit.mapper.CookAdminOperationLogsMapper">
+
+    <resultMap type="com.ruoyi.cook.audit.domain.CookAdminOperationLogs" id="CookAdminOperationLogsResult">
+        <id     property="id" column="id" />
+        <result property="adminId" column="admin_id" />
+        <result property="bizType" column="biz_type" />
+        <result property="bizId" column="biz_id" />
+        <result property="action" column="action" />
+        <result property="beforeJson" column="before_json" />
+        <result property="afterJson" column="after_json" />
+        <result property="remark" column="remark" />
+        <result property="createdAt" column="created_at" />
+    </resultMap>
+
+    <sql id="selectCookAdminOperationLogsVo">
+        select id, admin_id, biz_type, biz_id, action, before_json, after_json, remark, created_at from cook_admin_operation_logs
+    </sql>
+
+    <select id="selectCookAdminOperationLogsList" parameterType="com.ruoyi.cook.audit.domain.CookAdminOperationLogs" resultMap="CookAdminOperationLogsResult">
+        <include refid="selectCookAdminOperationLogsVo"/>
+        <where>
+            <if test="id != null"> and id = #{id}</if>
+            <if test="adminId != null"> and admin_id = #{adminId}</if>
+            <if test="bizType != null and bizType != ''"> and biz_type = #{bizType}</if>
+            <if test="bizId != null"> and biz_id = #{bizId}</if>
+            <if test="action != null and action != ''"> and action = #{action}</if>
+            <if test="beforeJson != null and beforeJson != ''"> and before_json = #{beforeJson}</if>
+            <if test="afterJson != null and afterJson != ''"> and after_json = #{afterJson}</if>
+            <if test="remark != null and remark != ''"> and remark = #{remark}</if>
+            <if test="createdAt != null"> and created_at = #{createdAt}</if>
+        </where>
+    </select>
+
+    <select id="selectCookAdminOperationLogsById" parameterType="Long" resultMap="CookAdminOperationLogsResult">
+        <include refid="selectCookAdminOperationLogsVo"/>
+        where id = #{id}
+    </select>
+
+    <insert id="insertCookAdminOperationLogs" parameterType="com.ruoyi.cook.audit.domain.CookAdminOperationLogs" useGeneratedKeys="true" keyProperty="id">
+        insert into cook_admin_operation_logs
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="adminId != null">admin_id,</if>
+            <if test="bizType != null">biz_type,</if>
+            <if test="bizId != null">biz_id,</if>
+            <if test="action != null">action,</if>
+            <if test="beforeJson != null">before_json,</if>
+            <if test="afterJson != null">after_json,</if>
+            <if test="remark != null">remark,</if>
+            <if test="createdAt != null">created_at,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="adminId != null">#{adminId},</if>
+            <if test="bizType != null">#{bizType},</if>
+            <if test="bizId != null">#{bizId},</if>
+            <if test="action != null">#{action},</if>
+            <if test="beforeJson != null">#{beforeJson},</if>
+            <if test="afterJson != null">#{afterJson},</if>
+            <if test="remark != null">#{remark},</if>
+            <if test="createdAt != null">#{createdAt},</if>
+        </trim>
+    </insert>
+
+    <update id="updateCookAdminOperationLogs" parameterType="com.ruoyi.cook.audit.domain.CookAdminOperationLogs">
+        update cook_admin_operation_logs
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="adminId != null">admin_id = #{adminId},</if>
+            <if test="bizType != null">biz_type = #{bizType},</if>
+            <if test="bizId != null">biz_id = #{bizId},</if>
+            <if test="action != null">action = #{action},</if>
+            <if test="beforeJson != null">before_json = #{beforeJson},</if>
+            <if test="afterJson != null">after_json = #{afterJson},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="createdAt != null">created_at = #{createdAt},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteCookAdminOperationLogsById" parameterType="Long">
+        delete from cook_admin_operation_logs where id = #{id}
+    </delete>
+
+    <delete id="deleteCookAdminOperationLogsByIds" parameterType="Long">
+        delete from cook_admin_operation_logs where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+
+</mapper>

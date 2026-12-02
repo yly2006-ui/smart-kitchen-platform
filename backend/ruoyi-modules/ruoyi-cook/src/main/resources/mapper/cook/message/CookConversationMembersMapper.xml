@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.cook.message.mapper.CookConversationMembersMapper">
+
+    <resultMap type="com.ruoyi.cook.message.domain.CookConversationMembers" id="CookConversationMembersResult">
+        <id     property="id" column="id" />
+        <result property="conversationId" column="conversation_id" />
+        <result property="userId" column="user_id" />
+        <result property="role" column="role" />
+        <result property="status" column="status" />
+        <result property="unreadCount" column="unread_count" />
+        <result property="isMuted" column="is_muted" />
+        <result property="isPinned" column="is_pinned" />
+        <result property="lastReadMessageId" column="last_read_message_id" />
+        <result property="joinedAt" column="joined_at" />
+        <result property="createdAt" column="created_at" />
+        <result property="updatedAt" column="updated_at" />
+    </resultMap>
+
+    <sql id="selectCookConversationMembersVo">
+        select id, conversation_id, user_id, role, status, unread_count, is_muted, is_pinned, last_read_message_id, joined_at, created_at, updated_at from cook_conversation_members
+    </sql>
+
+    <select id="selectGroupMembers" resultType="com.ruoyi.cook.message.vo.GroupMemberVo">
+        select cm.user_id as userId,
+               u.nickname as nickname,
+               u.avatar_url as avatarUrl,
+               cm.role as role,
+               cm.joined_at as joinedAt
+        from cook_conversation_members cm
+        left join cook_users u on u.id = cm.user_id and u.deleted_at is null
+        where cm.conversation_id = #{conversationId}
+          and cm.status = 'normal'
+        order by case cm.role when 'owner' then 1 when 'admin' then 2 else 3 end asc,
+                 cm.joined_at asc,
+                 cm.id asc
+    </select>
+
+</mapper>

@@ -1,0 +1,23 @@
+#!/bin/sh
+# 提交前编译检查 —— 编译不过不让提
+
+PROJECT_DIR=$(git rev-parse --show-toplevel 2>/dev/null)
+if [ -z "$PROJECT_DIR" ]; then
+    echo "❌ 不是 git 仓库"
+    exit 1
+fi
+
+cd "$PROJECT_DIR" || exit 1
+
+echo "🔍 编译检查中..."
+
+mvn compile -pl ruoyi-modules/ruoyi-cook -am -q 2>/dev/null
+
+if [ $? -ne 0 ]; then
+    echo ""
+    echo "❌ 编译失败，请先修复编译错误再提交"
+    echo "   编译命令: mvn compile -pl ruoyi-modules/ruoyi-cook -am"
+    exit 1
+fi
+
+echo "✅ 编译通过"

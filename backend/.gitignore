@@ -1,0 +1,75 @@
+######################################################################
+# Build Tools
+
+.gradle
+/build/
+!gradle/wrapper/gradle-wrapper.jar
+
+target/
+!.mvn/wrapper/maven-wrapper.jar
+BOOT-INF/
+
+# Node
+node_modules/
+package-lock.json
+
+# Scripts / docs
+scripts/
+docs/
+ws_test_runner.js
+batch_fix_*.sh
+
+######################################################################
+# IDE
+
+### STS ###
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+
+### IntelliJ IDEA ###
+.idea
+*.iws
+*.iml
+*.ipr
+
+### JRebel ###
+rebel.xml
+### NetBeans ###
+nbproject/private/
+build/*
+nbbuild/
+dist/
+nbdist/
+.nb-gradle/
+
+######################################################################
+# Others
+*.log
+*.err
+*.out
+*.xml.versionsBackup
+*.swp
+
+# Project junk
+outputs/
+logs/
+competition_materials/
+
+# Claude Code 本地配置
+.claude/
+.codegraph/
+
+# 本地测试/临时文件
+login.json
+cook_selftest_results_backup.jsonl
+cook_selftest_results.jsonl
+cook_selftest_state.json
+test-cook.sh
+
+!*/build/*.java
+!*/build/*.html
+!*/build/*.xml.git-rewrite/
